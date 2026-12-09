@@ -44,5 +44,31 @@ await temp(async folder=>{
   const denied=spawnSync(process.execPath,[cli,"deliver",...options,...reg,"--show","First"],{encoding:"utf8"});
   assert.equal(denied.status,2);
   assert.equal(JSON.parse(denied.stderr).code,"truncated_cue");
+
+  const points=join(folder,"retime.json");
+  await store(folder,"retime.json",JSON.stringify({
+    film:"River",confirmed:["Opening"],points:[
+      {id:"a1",source:"tour-a",film:"River",at:1000,errorLow:0,errorHigh:0},
+      {id:"a2",source:"tour-a",film:"River",at:17000,errorLow:400,errorHigh:400},
+      {id:"x1",source:"legacy-deck",film:"Tree",at:2000,errorLow:0,errorHigh:10},
+    ],
+  }));
+  const wide=run("retime",...assets,"--points",points,"--chunk","1");
+  const narrow=run("retime",...assets,"--points",points,"--chunk","4096");
+  assert.equal(wide.seal,narrow.seal);
+  assert.deepEqual(wide.points,{total:3,used:2,excluded:1,anchors:2,conflicts:0});
+  assert.equal(wide.excluded[0].reason,"film_mismatch");
+  assert.equal(wide.cues.find((row:any)=>row.id==="Opening").legacy,true);
+  assert.ok(wide.changes.every((row:any)=>row.sources.includes("tour-a")));
+  const blocked=spawnSync(process.execPath,[cli,"retime",...assets,"--points","samples/retime.json",
+    "--output",join(folder,"blocked.vtt")],{encoding:"utf8"});
+  assert.equal(blocked.status,2);
+  assert.equal(JSON.parse(blocked.stderr).code,"retime_review");
+  const retimed=join(folder,"retimed.vtt");
+  assert.equal(run("retime",...assets,"--points",points,"--output",retimed).counts.aligned,3);
+  const text=await readFile(retimed,"utf8");
+  assert.match(text,/ខ្មែរ|ភ្លៀង/);
+  assert.match(text,/走这条路/);
+
   console.log("跨块字幕、场次停显、原件回查、正式放映包和坏尾拒绝均通过");
 });

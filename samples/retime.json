@@ -1,0 +1,72 @@
+{
+  "film": "River",
+  "confirmed": [
+    "Opening"
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "source": "tour-a",
+      "film": "River",
+      "at": 1000,
+      "errorLow": 0,
+      "errorHigh": 0
+    },
+    {
+      "id": "p2",
+      "source": "tour-a",
+      "film": "River",
+      "at": 6000,
+      "errorLow": 100,
+      "errorHigh": 300
+    },
+    {
+      "id": "p3",
+      "source": "tour-b",
+      "film": "River",
+      "at": 6000,
+      "errorLow": 200,
+      "errorHigh": 500
+    },
+    {
+      "id": "p4",
+      "source": "tour-b",
+      "film": "River",
+      "at": 14000,
+      "errorLow": 500,
+      "errorHigh": 700
+    },
+    {
+      "id": "p5",
+      "source": "tour-a",
+      "film": "River",
+      "at": 14000,
+      "errorLow": 900,
+      "errorHigh": 1100
+    },
+    {
+      "id": "p6",
+      "source": "tour-a",
+      "film": "River",
+      "at": 17000,
+      "errorLow": 1200,
+      "errorHigh": 1600
+    },
+    {
+      "id": "p7",
+      "source": "legacy-deck",
+      "film": "Tree",
+      "at": 2000,
+      "errorLow": 0,
+      "errorHigh": 50
+    },
+    {
+      "id": "p8",
+      "source": "legacy-deck",
+      "film": "OldCut",
+      "at": 5000,
+      "errorLow": -50,
+      "errorHigh": 50
+    }
+  ]
+}

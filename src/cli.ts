@@ -16,6 +16,7 @@ import { libraryReview,readLibrary } from "./library.js";
 import { compareShows } from "./compare-show.js";
 
 import { agenda,readAgenda } from "./agenda.js";
+import { readRetime,retime,retimeVtt } from "./retime.js";
 
 const commands={
   agenda:["agenda"],
@@ -29,6 +30,7 @@ const commands={
   release:["request","output"],
   "release-check":["request","receipt"],
   inspect:["partial","after","limit","from","to"],
+  retime:["points","output"],
   compare:["widths"],
   variants:["other-file","other-track","unchanged"],
   venues:["film","language"],
@@ -129,6 +131,12 @@ async function run(command:Command,options:Options){
   if(command==="variants"){
     const other=trackIdentity(await readConfig(options.value("other-track"),32768));
     return compareVersions(parsed,await loadTrack(options.value("other-file"),other,chunk),options.yes("unchanged"));
+  }
+  if(command==="retime"){
+    const plan=readRetime(await readConfig(options.value("points"),1024*1024));
+    const report=retime(parsed,plan);
+    if(options.optional("output")) await writeResult(options.value("output"),retimeVtt(parsed,report));
+    return report;
   }
   if(command==="script") return scriptFrom(parsed);
   if(command==="evidence") return showEvidence(path,parsed,id(options.value("cue"),"cue"));
